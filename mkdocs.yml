@@ -1,11 +1,11 @@
 site_name: Go Internals Visual Guide
 site_description: How Go works at runtime - scheduler, channels, slices, maps, interfaces, escape analysis, garbage collector and memory model - explained with diagrams and runnable examples.
-site_author: Ajinkya Pawar
+site_author: Ajinkya Ashokrao Pawar
 site_url: https://invincible2511.github.io/go-internals-visual-guide/
 repo_url: https://github.com/invincible2511/go-internals-visual-guide
 repo_name: invincible2511/go-internals-visual-guide
 edit_uri: edit/main/docs/
-copyright: Text CC BY 4.0, code MIT. Copyright 2026 Ajinkya Pawar.
+copyright: Text CC BY 4.0, code MIT. Copyright 2026 Ajinkya Ashokrao Pawar.
 
 docs_dir: docs
 
