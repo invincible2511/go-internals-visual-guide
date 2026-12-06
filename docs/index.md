@@ -1,0 +1,40 @@
+---
+title: Go internals explained visually
+description: How the Go runtime works - scheduler, channels, slices, Swiss table maps, interfaces, escape analysis, GC and memory model, with diagrams.
+---
+
+# Go internals explained visually
+
+How Go works under the hood, one mechanism per chapter: the goroutine
+scheduler, channels, slices, maps, interfaces, escape analysis, the garbage
+collector and the memory model. Each chapter has diagrams, a small runnable
+Go 1.25 example with tests, common misconceptions, and questions to check
+your understanding.
+
+Written for Go developers who already ship services and want an accurate
+mental model of the runtime. Where a description is simplified, the chapter
+says so.
+
+## Chapters
+
+1. [How the Go scheduler works](chapters/01-scheduler.md): G, M and P, run queues, work stealing, preemption
+2. [How Go channels work](chapters/02-channels.md): `hchan`, buffering, close semantics, `select`
+3. [Go slices explained](chapters/03-slices.md): the header, `append` growth, aliasing bugs
+4. [How Go maps work](chapters/04-maps.md): Swiss tables since Go 1.24, random iteration order
+5. [Go interfaces explained](chapters/05-interfaces.md): itabs, dynamic types, the nil interface trap
+6. [Go escape analysis explained](chapters/06-escape-analysis.md): stack vs heap, `-gcflags=-m`
+7. [How the Go garbage collector works](chapters/07-garbage-collector.md): tri-color marking, GOGC, GOMEMLIMIT
+8. [The Go memory model explained](chapters/08-memory-model.md): happens-before, atomics, `-race`
+
+## Running the examples
+
+```sh
+git clone https://github.com/invincible2511/go-internals-visual-guide.git
+cd go-internals-visual-guide
+go run ./examples/01-scheduler
+go test ./...
+```
+
+Source, issues and corrections:
+[github.com/invincible2511/go-internals-visual-guide](https://github.com/invincible2511/go-internals-visual-guide).
+Text is licensed CC BY 4.0, code MIT.

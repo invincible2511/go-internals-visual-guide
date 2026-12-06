@@ -1,0 +1,95 @@
+# Go internals explained visually: how the Go runtime works
+
+How Go works under the hood: the goroutine scheduler, channels, slices, maps
+(Swiss tables), interfaces, escape analysis, the garbage collector and the
+memory model, explained with diagrams and small runnable Go 1.25 examples.
+
+Read it as a website: https://invincible2511.github.io/go-internals-visual-guide/
+
+## Who this is for
+
+Go developers who already write services and want an accurate mental model of
+what the runtime does with their code: why a goroutine is cheap, why an
+`append` changed another slice, why a nil error is not nil, why a value ended
+up on the heap, and how to reason about GC settings and data races.
+
+It is not an interview question list. Each chapter explains one mechanism,
+shows it in a diagram, and proves it with code you can run and change.
+
+## Chapters
+
+| # | Chapter | What it covers |
+|---|---|---|
+| 1 | [How the Go scheduler works](docs/chapters/01-scheduler.md) | G, M and P, run queues, work stealing, syscalls, preemption, GOMAXPROCS in Go 1.25 |
+| 2 | [How Go channels work](docs/chapters/02-channels.md) | `hchan`, buffered vs unbuffered, send/receive/close rules, how `select` chooses |
+| 3 | [Go slices explained](docs/chapters/03-slices.md) | The slice header, `append` growth, aliasing bugs and how to avoid them |
+| 4 | [How Go maps work](docs/chapters/04-maps.md) | The Swiss table design used since Go 1.24, growth, random iteration order |
+| 5 | [Go interfaces explained](docs/chapters/05-interfaces.md) | `iface`/`eface`, itabs, dynamic type and value, the nil interface trap |
+| 6 | [Go escape analysis explained](docs/chapters/06-escape-analysis.md) | Stack vs heap, reading `-gcflags=-m`, measuring allocations |
+| 7 | [How the Go garbage collector works](docs/chapters/07-garbage-collector.md) | Tri-color mark and sweep, write barrier, GOGC, GOMEMLIMIT |
+| 8 | [The Go memory model explained](docs/chapters/08-memory-model.md) | Happens-before, channels, mutexes and atomics, data races, `-race` |
+
+Every chapter has at least one diagram, a runnable example, a "Common
+misconceptions" section, "Check yourself" questions with answers, and links
+to authoritative sources (the Go spec, the memory model, runtime source
+comments, the Go blog and the GC guide). Where a description is simplified,
+the chapter says so.
+
+## Running the examples
+
+Requires Go 1.25 or later.
+
+```sh
+git clone https://github.com/invincible2511/go-internals-visual-guide.git
+cd go-internals-visual-guide
+
+go run ./examples/01-scheduler     # or cd into any example and run: go run .
+go test ./...                      # every example has tests
+go test -bench . -benchmem ./examples/03-slices
+go build -gcflags=-m ./examples/06-escape-analysis
+```
+
+The race detector demo is excluded from normal runs by a build tag. It is
+expected to fail:
+
+```sh
+go test -race -tags racedemo -run Racy ./examples/08-memory-model
+```
+
+Outputs shown in the chapters come from Go 1.25.0. Numbers such as timings,
+GC cycle counts and goroutine stack sizes depend on the machine and OS.
+
+## Building the site locally
+
+```sh
+python -m venv .venv
+. .venv/bin/activate              # Windows: .venv\Scripts\activate
+pip install -r requirements-docs.txt
+mkdocs serve                      # http://127.0.0.1:8000
+mkdocs build --strict             # what CI runs
+```
+
+## Repository layout
+
+```text
+docs/index.md              site home page
+docs/chapters/NN-*.md      the chapters (single source for GitHub and the site)
+examples/NN-*/             one runnable program per chapter, with tests
+mkdocs.yml                 site configuration
+.github/workflows/         CI (vet, test, race) and site deployment
+```
+
+## Contributing
+
+Corrections are the most valuable contribution. If something is wrong,
+outdated for the current Go release, or misleading, please open an issue with
+a source (spec section, runtime source line, or a reproducible program). See
+[CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+- Text (chapters, README): [CC BY 4.0](LICENSE-TEXT)
+- Code (examples, configuration): [MIT](LICENSE-CODE)
+
+Short excerpts of Go runtime source are quoted under their original BSD
+license with links to the source.

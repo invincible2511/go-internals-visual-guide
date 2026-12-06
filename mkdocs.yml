@@ -1,0 +1,71 @@
+site_name: Go Internals Visual Guide
+site_description: How Go works at runtime - scheduler, channels, slices, maps, interfaces, escape analysis, garbage collector and memory model - explained with diagrams and runnable examples.
+site_author: Ajinkya Pawar
+site_url: https://invincible2511.github.io/go-internals-visual-guide/
+repo_url: https://github.com/invincible2511/go-internals-visual-guide
+repo_name: invincible2511/go-internals-visual-guide
+edit_uri: edit/main/docs/
+copyright: Text CC BY 4.0, code MIT. Copyright 2026 Ajinkya Pawar.
+
+docs_dir: docs
+
+nav:
+  - Home: index.md
+  - Chapters:
+      - How the Go scheduler works: chapters/01-scheduler.md
+      - How Go channels work: chapters/02-channels.md
+      - Go slices explained: chapters/03-slices.md
+      - How Go maps work: chapters/04-maps.md
+      - Go interfaces explained: chapters/05-interfaces.md
+      - Go escape analysis explained: chapters/06-escape-analysis.md
+      - How the Go garbage collector works: chapters/07-garbage-collector.md
+      - The Go memory model explained: chapters/08-memory-model.md
+
+theme:
+  name: material
+  features:
+    - navigation.instant
+    - navigation.footer
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+validation:
+  nav:
+    omitted_files: warn
+    not_found: warn
+  links:
+    not_found: warn
+    anchors: warn
+    unrecognized_links: warn
