@@ -1,0 +1,19 @@
+# Go
+*.exe
+*.test
+*.out
+*.prof
+/bin/
+
+# MkDocs build output
+/site/
+
+# Python virtual environments for building the docs
+.venv/
+venv/
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
