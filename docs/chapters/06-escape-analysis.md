@@ -107,7 +107,8 @@ Putting more on the stack is safe because goroutine stacks grow. When a
 function needs more stack than is left, the runtime allocates a larger stack
 (usually double), copies the old one, and adjusts pointers into it. This is
 also why Go never lets a heap object point into a stack: those pointers could
-not be adjusted.
+not be adjusted. [How goroutine stacks work](09-goroutine-stacks.md) covers
+growth, shrinking and pointer adjustment in detail.
 
 ## Common misconceptions
 

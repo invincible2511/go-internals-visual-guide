@@ -1,13 +1,13 @@
 ---
 title: Go internals explained visually
-description: How the Go runtime works - scheduler, channels, slices, Swiss table maps, interfaces, escape analysis, GC and memory model, with diagrams.
+description: How the Go runtime works - scheduler, channels, slices, Swiss table maps, interfaces, escape analysis, GC, memory model and stacks.
 ---
 
 # Go internals explained visually
 
 How Go works under the hood, one mechanism per chapter: the goroutine
 scheduler, channels, slices, maps, interfaces, escape analysis, the garbage
-collector and the memory model. Each chapter has diagrams, a small runnable
+collector, the memory model and goroutine stacks. Each chapter has diagrams, a small runnable
 Go 1.25 example with tests, common misconceptions, and questions to check
 your understanding.
 
@@ -25,6 +25,7 @@ says so.
 6. [Go escape analysis explained](chapters/06-escape-analysis.md): stack vs heap, `-gcflags=-m`
 7. [How the Go garbage collector works](chapters/07-garbage-collector.md): tri-color marking, GOGC, GOMEMLIMIT
 8. [The Go memory model explained](chapters/08-memory-model.md): happens-before, atomics, `-race`
+9. [How goroutine stacks work](chapters/09-goroutine-stacks.md): growth by copying, pointer adjustment, shrinking
 
 ## Running the examples
 
