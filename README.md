@@ -2,8 +2,8 @@
 
 How Go works under the hood: the goroutine scheduler, channels, slices, maps
 (Swiss tables), interfaces, escape analysis, the garbage collector, the
-memory model and goroutine stacks, explained with diagrams and small runnable
-Go 1.25 examples.
+memory model, goroutine stacks, and defer, panic and recover, explained with
+diagrams and small runnable Go 1.25 examples.
 
 Read it as a website: https://invincible2511.github.io/go-internals-visual-guide/
 
@@ -30,6 +30,7 @@ shows it in a diagram, and proves it with code you can run and change.
 | 7 | [How the Go garbage collector works](docs/chapters/07-garbage-collector.md) | Tri-color mark and sweep, write barrier, GOGC, GOMEMLIMIT |
 | 8 | [The Go memory model explained](docs/chapters/08-memory-model.md) | Happens-before, channels, mutexes and atomics, data races, `-race` |
 | 9 | [How goroutine stacks work](docs/chapters/09-goroutine-stacks.md) | Starting size, growth by copying, pointer adjustment, shrinking during GC, the stack limit |
+| 10 | [How defer, panic and recover work](docs/chapters/10-defer-panic-recover.md) | Open-coded and record-based defers, how a panic runs deferred calls, recover rules, Goexit, fatal errors |
 
 Every chapter has at least one diagram, a runnable example, a "Common
 misconceptions" section, "Check yourself" questions with answers, and links

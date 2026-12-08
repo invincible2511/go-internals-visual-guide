@@ -7,7 +7,8 @@ description: How the Go runtime works - scheduler, channels, slices, Swiss table
 
 How Go works under the hood, one mechanism per chapter: the goroutine
 scheduler, channels, slices, maps, interfaces, escape analysis, the garbage
-collector, the memory model and goroutine stacks. Each chapter has diagrams, a small runnable
+collector, the memory model, goroutine stacks, and defer, panic and recover.
+Each chapter has diagrams, a small runnable
 Go 1.25 example with tests, common misconceptions, and questions to check
 your understanding.
 
@@ -26,6 +27,7 @@ says so.
 7. [How the Go garbage collector works](chapters/07-garbage-collector.md): tri-color marking, GOGC, GOMEMLIMIT
 8. [The Go memory model explained](chapters/08-memory-model.md): happens-before, atomics, `-race`
 9. [How goroutine stacks work](chapters/09-goroutine-stacks.md): growth by copying, pointer adjustment, shrinking
+10. [How defer, panic and recover work](chapters/10-defer-panic-recover.md): open-coded defers, panic unwinding, recover rules
 
 ## Running the examples
 

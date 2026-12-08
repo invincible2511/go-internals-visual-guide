@@ -203,7 +203,9 @@ fatal error: stack overflow
 
 The example lowers the limit to 1 MiB so this happens quickly. Its test runs
 the overflow in a child process, checks for this output, and checks that the
-deferred `recover` never ran.
+deferred `recover` never ran. The other failures that `recover` cannot stop
+are covered in
+[How defer, panic and recover work](10-defer-panic-recover.md#what-recover-cannot-stop).
 
 ## Simplifications in this chapter
 
