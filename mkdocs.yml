@@ -1,5 +1,5 @@
 site_name: Go Internals Visual Guide
-site_description: How Go works at runtime - scheduler, channels, slices, maps, interfaces, escape analysis, garbage collector, memory model, goroutine stacks, and defer, panic and recover - explained with diagrams and runnable examples.
+site_description: How Go works at runtime - scheduler, channels, slices, maps, interfaces, escape analysis, garbage collector, memory model, goroutine stacks, defer, panic and recover, and timers and the network poller - explained with diagrams and runnable examples.
 site_author: Ajinkya Ashokrao Pawar
 site_url: https://invincible2511.github.io/go-internals-visual-guide/
 repo_url: https://github.com/invincible2511/go-internals-visual-guide
@@ -22,6 +22,7 @@ nav:
       - The Go memory model explained: chapters/08-memory-model.md
       - How goroutine stacks work: chapters/09-goroutine-stacks.md
       - How defer, panic and recover work: chapters/10-defer-panic-recover.md
+      - How timers and the network poller work: chapters/11-timers-netpoller.md
 
 theme:
   name: material

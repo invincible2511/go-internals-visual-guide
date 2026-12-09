@@ -320,6 +320,11 @@ waiting, and it never gets to run.
   "all goroutines are asleep - deadlock!", running out of memory, and
   unlocking an unlocked `sync.Mutex`
   ([`internal/sync/mutex.go`](https://github.com/golang/go/blob/go1.25.0/src/internal/sync/mutex.go#L202-L205)).
+  The deadlock check stays quiet while any timer is pending
+  ([`checkdead`](https://github.com/golang/go/blob/go1.25.0/src/runtime/proc.go#L6184-L6189))
+  or a thread is waiting in the network poller, because either could still
+  wake a goroutine; see
+  [How timers and the network poller work](11-timers-netpoller.md).
 - **`os.Exit`.** It ends the process at once and
   ["deferred functions are not run"](https://pkg.go.dev/os#Exit). `log.Fatal`
   calls `os.Exit`, so a `log.Fatal` in `main` skips every pending defer,

@@ -7,7 +7,8 @@ description: How the Go runtime works - scheduler, channels, slices, Swiss table
 
 How Go works under the hood, one mechanism per chapter: the goroutine
 scheduler, channels, slices, maps, interfaces, escape analysis, the garbage
-collector, the memory model, goroutine stacks, and defer, panic and recover.
+collector, the memory model, goroutine stacks, defer, panic and recover, and
+timers and the network poller.
 Each chapter has diagrams, a small runnable
 Go 1.25 example with tests, common misconceptions, and questions to check
 your understanding.
@@ -28,6 +29,7 @@ says so.
 8. [The Go memory model explained](chapters/08-memory-model.md): happens-before, atomics, `-race`
 9. [How goroutine stacks work](chapters/09-goroutine-stacks.md): growth by copying, pointer adjustment, shrinking
 10. [How defer, panic and recover work](chapters/10-defer-panic-recover.md): open-coded defers, panic unwinding, recover rules
+11. [How timers and the network poller work](chapters/11-timers-netpoller.md): timer heaps, Go 1.23 timer channels, the netpoller
 
 ## Running the examples
 
