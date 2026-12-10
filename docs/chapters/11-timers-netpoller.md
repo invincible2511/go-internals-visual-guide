@@ -391,3 +391,5 @@ threads.
 - [Go 1.23 release notes: timer changes](https://go.dev/doc/go1.23#timer-changes), [Go 1.14 release notes: runtime](https://go.dev/doc/go1.14#runtime), [Go 1.9 release notes: os](https://go.dev/doc/go1.9#ospkgos)
 - Package docs: [`time.NewTimer`](https://pkg.go.dev/time#NewTimer), [`time.Timer.Stop`](https://pkg.go.dev/time#Timer.Stop), [`time.Timer.Reset`](https://pkg.go.dev/time#Timer.Reset), [`time.After`](https://pkg.go.dev/time#After), [`time.Sleep`](https://pkg.go.dev/time#Sleep), [`net.Conn`](https://pkg.go.dev/net#Conn) (deadlines), [`os.ErrDeadlineExceeded`](https://pkg.go.dev/os#ErrDeadlineExceeded), [`runtime.AddCleanup`](https://pkg.go.dev/runtime#AddCleanup), [`runtime/debug.SetMaxThreads`](https://pkg.go.dev/runtime/debug#SetMaxThreads), [`runtime/pprof.Profile`](https://pkg.go.dev/runtime/pprof#Profile)
 - [GODEBUG settings](https://go.dev/doc/godebug) (`asynctimerchan`)
+
+Next chapter: [How Go generics are implemented](12-generics.md).

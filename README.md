@@ -32,6 +32,7 @@ shows it in a diagram, and proves it with code you can run and change.
 | 9 | [How goroutine stacks work](docs/chapters/09-goroutine-stacks.md) | Starting size, growth by copying, pointer adjustment, shrinking during GC, the stack limit |
 | 10 | [How defer, panic and recover work](docs/chapters/10-defer-panic-recover.md) | Open-coded and record-based defers, how a panic runs deferred calls, recover rules, Goexit, fatal errors |
 | 11 | [How timers and the network poller work](docs/chapters/11-timers-netpoller.md) | Per-P timer heaps, `time.Sleep`, Go 1.23 timer channels, the netpoller, read deadlines, what still blocks a thread |
+| 12 | [How Go generics are implemented](docs/chapters/12-generics.md) | GC shape stenciling, dictionaries, what is shared and what is not, performance implications |
 
 Every chapter has at least one diagram, a runnable example, a "Common
 misconceptions" section, "Check yourself" questions with answers, and links
