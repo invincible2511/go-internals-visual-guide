@@ -226,3 +226,5 @@ is not measurable, so benchmark first.
 - Design documents: [GC shape stenciling](https://go.googlesource.com/proposal/+/refs/heads/master/design/generics-implementation-gcshape.md), [dictionaries (Go 1.18)](https://go.googlesource.com/proposal/+/refs/heads/master/design/generics-implementation-dictionaries-go1.18.md), [type parameters proposal](https://go.googlesource.com/proposal/+/refs/heads/master/design/43651-type-parameters.md)
 - Go source at go1.25.0: [`cmd/compile/internal/noder`](https://github.com/golang/go/tree/go1.25.0/src/cmd/compile/internal/noder)
 - [Go 1.18 release notes: generics](https://go.dev/doc/go1.18#generics), [language specification: instantiations](https://go.dev/ref/spec#Instantiations), [An introduction to generics](https://go.dev/blog/intro-generics)
+
+Next: [How sync.Mutex works](13-mutex.md), the state word, spinning and starvation mode.

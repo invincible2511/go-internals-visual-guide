@@ -31,6 +31,7 @@ says so.
 10. [How defer, panic and recover work](chapters/10-defer-panic-recover.md): open-coded defers, panic unwinding, recover rules
 11. [How timers and the network poller work](chapters/11-timers-netpoller.md): timer heaps, Go 1.23 timer channels, the netpoller
 12. [How Go generics are implemented](chapters/12-generics.md): GC shape stenciling, dictionaries, performance
+13. [How sync.Mutex works](chapters/13-mutex.md): state word, spinning, starvation mode, semaphores
 
 ## Running the examples
 

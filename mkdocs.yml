@@ -24,6 +24,7 @@ nav:
       - How defer, panic and recover work: chapters/10-defer-panic-recover.md
       - How timers and the network poller work: chapters/11-timers-netpoller.md
       - How Go generics are implemented: chapters/12-generics.md
+      - How sync.Mutex works: chapters/13-mutex.md
 
 theme:
   name: material
