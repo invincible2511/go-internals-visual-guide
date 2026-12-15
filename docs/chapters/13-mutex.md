@@ -235,3 +235,5 @@ first read lock to be released, and the first goroutine waits in its second
 - Go source at go1.25.0: [`sync/mutex.go`](https://github.com/golang/go/blob/go1.25.0/src/sync/mutex.go), [`internal/sync/mutex.go`](https://github.com/golang/go/blob/go1.25.0/src/internal/sync/mutex.go), [`sync/rwmutex.go`](https://github.com/golang/go/blob/go1.25.0/src/sync/rwmutex.go), [`runtime/sema.go`](https://github.com/golang/go/blob/go1.25.0/src/runtime/sema.go)
 - [`sync` package documentation](https://pkg.go.dev/sync@go1.25.0): `Mutex`, `RWMutex`, `TryLock`
 - [The Go memory model](https://go.dev/ref/mem): the synchronisation guarantees of `Unlock` and `Lock`
+
+Next: [chapter 14](14-context.md) covers how context cancellation works, another place where goroutines are parked and woken.

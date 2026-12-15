@@ -32,6 +32,7 @@ says so.
 11. [How timers and the network poller work](chapters/11-timers-netpoller.md): timer heaps, Go 1.23 timer channels, the netpoller
 12. [How Go generics are implemented](chapters/12-generics.md): GC shape stenciling, dictionaries, performance
 13. [How sync.Mutex works](chapters/13-mutex.md): state word, spinning, starvation mode, semaphores
+14. [How context cancellation works](chapters/14-context.md): the context tree, propagateCancel, timers, AfterFunc, Cause
 
 ## Running the examples
 
