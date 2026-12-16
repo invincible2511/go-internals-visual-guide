@@ -33,6 +33,7 @@ says so.
 12. [How Go generics are implemented](chapters/12-generics.md): GC shape stenciling, dictionaries, performance
 13. [How sync.Mutex works](chapters/13-mutex.md): state word, spinning, starvation mode, semaphores
 14. [How context cancellation works](chapters/14-context.md): the context tree, propagateCancel, timers, AfterFunc, Cause
+15. [How sync.Once, WaitGroup and atomic work](chapters/15-sync-once-waitgroup-atomic.md): Once flag and mutex, WaitGroup state word, atomics, misuse
 
 ## Running the examples
 

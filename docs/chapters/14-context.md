@@ -224,6 +224,8 @@ It stops the timer and removes the child from the parent's map now instead of
 at the deadline.
 </details>
 
+Next: [chapter 15](15-sync-once-waitgroup-atomic.md) covers `sync.Once`, `sync.WaitGroup` and `sync/atomic`.
+
 ## References
 
 - Go source at go1.25.0: [`context/context.go`](https://github.com/golang/go/blob/go1.25.0/src/context/context.go)

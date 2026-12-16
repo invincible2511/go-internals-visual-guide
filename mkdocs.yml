@@ -26,6 +26,7 @@ nav:
       - How Go generics are implemented: chapters/12-generics.md
       - How sync.Mutex works: chapters/13-mutex.md
       - How context cancellation works: chapters/14-context.md
+      - How sync.Once, WaitGroup and atomic work: chapters/15-sync-once-waitgroup-atomic.md
 
 theme:
   name: material
