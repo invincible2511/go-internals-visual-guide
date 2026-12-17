@@ -27,6 +27,7 @@ nav:
       - How sync.Mutex works: chapters/13-mutex.md
       - How context cancellation works: chapters/14-context.md
       - How sync.Once, WaitGroup and atomic work: chapters/15-sync-once-waitgroup-atomic.md
+      - How Go package initialization order works: chapters/16-package-init-order.md
 
 theme:
   name: material

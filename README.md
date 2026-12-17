@@ -36,6 +36,7 @@ shows it in a diagram, and proves it with code you can run and change.
 | 13 | [How sync.Mutex works](docs/chapters/13-mutex.md) | The state word, CAS fast path, spinning, normal and starvation mode, semaphore parking, RWMutex in brief |
 | 14 | [How context cancellation works](docs/chapters/14-context.md) | The context tree, cancelCtx children map, propagateCancel, lazy Done channel, deadline timers, AfterFunc, Cause, common leaks |
 | 15 | [How sync.Once, WaitGroup and atomic work](docs/chapters/15-sync-once-waitgroup-atomic.md) | Once as atomic flag plus mutex, WaitGroup state word and semaphore, atomic types, memory-model guarantees, common misuse |
+| 16 | [How Go package initialization order works](docs/chapters/16-package-init-order.md) | Package dependency order, variable initialization by dependency, init functions, the Go 1.21 order spec |
 
 Every chapter has at least one diagram, a runnable example, a "Common
 misconceptions" section, "Check yourself" questions with answers, and links

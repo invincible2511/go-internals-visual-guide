@@ -219,3 +219,8 @@ visible after the load.
 - [`sync` package documentation](https://pkg.go.dev/sync@go1.25.0): `Once`, `WaitGroup`, `OnceFunc`
 - [`sync/atomic` package documentation](https://pkg.go.dev/sync/atomic@go1.25.0)
 - [The Go Memory Model](https://go.dev/ref/mem): see "Once" and "Atomic Values"
+
+## Next
+
+Next: [How Go package initialization order works](16-package-init-order.md), which
+covers the order packages, variables and `init` functions run before `main`.
