@@ -175,3 +175,8 @@ picking the first one whose imports are all initialized.
 - [The Go specification: Program initialization and execution](https://go.dev/ref/spec#Program_initialization_and_execution)
 - [Go 1.21 release notes](https://go.dev/doc/go1.21): the order in which packages are initialized is now specified
 - Go source at go1.25.0: [`runtime/proc.go`](https://github.com/golang/go/blob/go1.25.0/src/runtime/proc.go) (`doInit`, `main`)
+
+## Next
+
+Next: [How Go profiling works](17-profiling.md), which covers CPU, heap, block,
+mutex and goroutine profiles and the pprof format.
