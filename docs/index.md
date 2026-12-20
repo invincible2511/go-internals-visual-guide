@@ -36,6 +36,7 @@ says so.
 15. [How sync.Once, WaitGroup and atomic work](chapters/15-sync-once-waitgroup-atomic.md): Once flag and mutex, WaitGroup state word, atomics, misuse
 16. [How Go package initialization order works](chapters/16-package-init-order.md): package order, variable dependencies, init functions
 17. [How Go profiling works](chapters/17-profiling.md): sampling rates, the five profiles, the pprof format
+18. [How unsafe and zero-copy conversions work](chapters/18-unsafe-zero-copy.md): unsafe.Pointer rules, struct padding, zero-copy strings and slices
 
 ## Running the examples
 

@@ -174,3 +174,5 @@ A gzipped protobuf with strings, functions, locations and samples.
 - [`runtime/pprof` package documentation](https://pkg.go.dev/runtime/pprof@go1.25.0)
 - [`runtime` package documentation](https://pkg.go.dev/runtime@go1.25.0): `MemProfileRate`, `SetBlockProfileRate`, `SetMutexProfileFraction`
 - Go source at go1.25.0: [`runtime/cpuprof.go`](https://github.com/golang/go/blob/go1.25.0/src/runtime/cpuprof.go), [`runtime/mprof.go`](https://github.com/golang/go/blob/go1.25.0/src/runtime/mprof.go), [`runtime/pprof/pprof.go`](https://github.com/golang/go/blob/go1.25.0/src/runtime/pprof/pprof.go)
+
+Next: [How unsafe and zero-copy conversions work](18-unsafe-zero-copy.md).
