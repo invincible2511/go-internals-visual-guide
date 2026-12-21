@@ -30,6 +30,7 @@ nav:
       - How Go package initialization order works: chapters/16-package-init-order.md
       - How Go profiling works: chapters/17-profiling.md
       - How unsafe and zero-copy conversions work: chapters/18-unsafe-zero-copy.md
+      - How reflection works: chapters/19-reflection.md
 
 theme:
   name: material

@@ -219,6 +219,8 @@ The compiler knows the temporary string is only used for the lookup and
 passes the bytes directly, so no copy is needed.
 </details>
 
+Next: [How reflection works](19-reflection.md), which builds on the same type descriptors.
+
 ## References
 
 - [`unsafe` package documentation](https://pkg.go.dev/unsafe@go1.25.0)
