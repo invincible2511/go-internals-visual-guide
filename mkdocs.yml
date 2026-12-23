@@ -31,6 +31,7 @@ nav:
       - How Go profiling works: chapters/17-profiling.md
       - How unsafe and zero-copy conversions work: chapters/18-unsafe-zero-copy.md
       - How reflection works: chapters/19-reflection.md
+      - How strings and UTF-8 work: chapters/20-strings-utf8.md
 
 theme:
   name: material

@@ -38,6 +38,7 @@ says so.
 17. [How Go profiling works](chapters/17-profiling.md): sampling rates, the five profiles, the pprof format
 18. [How unsafe and zero-copy conversions work](chapters/18-unsafe-zero-copy.md): unsafe.Pointer rules, struct padding, zero-copy strings and slices
 19. [How reflection works](chapters/19-reflection.md): type descriptors, settability, method calls, struct tags, json caching
+20. [How strings and UTF-8 work](chapters/20-strings-utf8.md): string header, bytes vs runes, invalid UTF-8, Builder, conversions
 
 ## Running the examples
 

@@ -40,6 +40,7 @@ shows it in a diagram, and proves it with code you can run and change.
 | 17 | [How Go profiling works](docs/chapters/17-profiling.md) | CPU sampling at 100 Hz, heap, block and mutex rates, goroutine profile, the pprof format |
 | 18 | [How unsafe and zero-copy conversions work](docs/chapters/18-unsafe-zero-copy.md) | The six valid unsafe.Pointer patterns, uintptr and the GC, Sizeof and padding, unsafe.String and Slice, compiler-avoided copies |
 | 19 | [How reflection works](docs/chapters/19-reflection.md) | reflect.Type and the type descriptor, Value flags, settability, method calls, struct tags, cost, encoding/json caching |
+| 20 | [How strings and UTF-8 work](docs/chapters/20-strings-utf8.md) | The string header, substring sharing, bytes vs runes, U+FFFD, concatenation cost, strings.Builder copy check, conversions |
 
 Every chapter has at least one diagram, a runnable example, a "Common
 misconceptions" section, "Check yourself" questions with answers, and links

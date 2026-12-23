@@ -169,3 +169,5 @@ It builds an encoder per type on first use and caches it in a
 - [The Laws of Reflection](https://go.dev/blog/laws-of-reflection)
 - [`reflect` package documentation](https://pkg.go.dev/reflect@go1.25.0)
 - Go source at go1.25.0: [`reflect/type.go`](https://github.com/golang/go/blob/go1.25.0/src/reflect/type.go), [`reflect/value.go`](https://github.com/golang/go/blob/go1.25.0/src/reflect/value.go), [`internal/abi/type.go`](https://github.com/golang/go/blob/go1.25.0/src/internal/abi/type.go), [`encoding/json/encode.go`](https://github.com/golang/go/blob/go1.25.0/src/encoding/json/encode.go)
+
+Next: [How strings and UTF-8 work](20-strings-utf8.md), which covers the string header that the zero-copy conversions here rely on.
