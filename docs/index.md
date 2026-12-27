@@ -13,6 +13,8 @@ Each chapter has diagrams, a small runnable
 Go 1.25 example with tests, common misconceptions, and questions to check
 your understanding.
 
+New here? Start with [How to read this guide](how-to-read.md).
+
 Written for Go developers who already ship services and want an accurate
 mental model of the runtime. Where a description is simplified, the chapter
 says so.

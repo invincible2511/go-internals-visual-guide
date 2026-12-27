@@ -5,6 +5,14 @@ description: What unsafe.Pointer allows, the valid conversion patterns, why uint
 
 # How unsafe and zero-copy conversions work
 
+> [!TIP]
+> **In one minute**
+>
+> - The `unsafe` package lets code step around the type system. The garbage collector and the memory model still apply, and only six documented patterns are valid.
+> - A `uintptr` is just a number that the garbage collector ignores. Never keep a pointer in one and convert it back on a later line.
+> - Field order changes struct size, because the compiler adds padding to keep fields aligned. Largest fields first can shrink a struct, for example from 24 to 16 bytes.
+> - `unsafe.String` and `unsafe.Slice` convert without copying, but then the bytes must never change. So use them only when a profile shows the copy matters.
+
 The `unsafe` package lets a program step around the type system. It does not
 turn off the garbage collector or the memory model, so every use comes with
 rules that the compiler cannot check for you. This chapter covers the valid

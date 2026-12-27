@@ -5,6 +5,14 @@ description: How the Go garbage collector works - concurrent tri-color mark and 
 
 # How the Go garbage collector works: tri-color marking, GOGC and GOMEMLIMIT
 
+> [!TIP]
+> **In one minute**
+>
+> - The garbage collector (GC) frees memory your program no longer uses. It runs mostly alongside your code, with two short pauses per cycle where everything stops.
+> - It marks everything reachable from stacks and globals, then frees the rest. A write barrier, active only while marking, keeps running code from hiding live objects.
+> - `GOGC` (default 100) lets the heap grow to about twice the live data before the next cycle. Lower means less memory but more GC work.
+> - `GOMEMLIMIT` is a soft cap on the Go runtime's total memory. A common setup in a container: set it a little below the container's limit and keep `GOGC` at the default.
+
 Go's garbage collector is a **concurrent, non-generational, non-compacting
 mark-sweep** collector. It runs mostly alongside your goroutines, with two
 short stop-the-world pauses per cycle. Two settings, `GOGC` and `GOMEMLIMIT`,

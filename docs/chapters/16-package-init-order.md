@@ -5,6 +5,14 @@ description: How Go orders package initialization, package-level variable initia
 
 # How Go package initialization order works: dependencies first, then declarations
 
+> [!TIP]
+> **In one minute**
+>
+> - Before `main` runs, Go initializes every package exactly once, and each package only after all the packages it imports.
+> - Since Go 1.21 the order of unrelated packages is defined too: sorted by import path, taking the first one whose imports are all done.
+> - Inside a package, variables go first, in dependency order rather than top to bottom. Then every `init` function runs, in source order.
+> - So keep `init` light (it runs for every importer, even tests, and cannot return an error), and express real ordering needs as imports.
+
 Before `main` runs, Go initializes every package in the program. The order is
 not an accident of the linker: the language specification defines it, and Go
 1.21 tightened it so that the result no longer varies between builds. This

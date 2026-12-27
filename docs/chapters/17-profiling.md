@@ -5,6 +5,14 @@ description: How Go's CPU, heap, block, mutex and goroutine profiles are collect
 
 # How Go profiling works: sampling, not tracing
 
+> [!TIP]
+> **In one minute**
+>
+> - A Go profile is a set of sampled stack traces, each with a weight. No built-in profile records every event; each samples at a rate you can change.
+> - The CPU profile samples about 100 times per second of CPU time, so time spent waiting on I/O, channels or locks never shows up in it.
+> - The heap profile takes one sample per 512 KiB allocated, on average. Block and mutex profiles stay empty until you set a rate. The goroutine profile lists every goroutine.
+> - So pick the profile that fits the question: CPU for "what burns CPU", block for "where do we wait", mutex for "who makes others wait", goroutine for leaks.
+
 A Go profile is a set of sampled stack traces with a weight attached to each.
 None of the built-in profiles records every event. Each one samples, at a rate
 you can change, and the tools scale the samples back up. This chapter covers

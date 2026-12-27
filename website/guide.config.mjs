@@ -13,5 +13,5 @@ export default {
 		dark: { low: '#0b3a45', mid: '#1aa6c4', high: '#a8ecf8' },
 		light: { low: '#d6f3f9', mid: '#00718a', high: '#004656' },
 	},
-	sidebarExtra: [],
+	sidebarExtra: [{ label: 'Start here', items: ['how-to-read'] }],
 };

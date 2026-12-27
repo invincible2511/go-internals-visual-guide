@@ -5,6 +5,14 @@ description: Inside sync.Once (atomic flag plus mutex), WaitGroup's packed state
 
 # How sync.Once, WaitGroup and atomic work: small tools on one primitive
 
+> [!TIP]
+> **In one minute**
+>
+> - `sync.Once` is an atomic flag plus a mutex: after the first run, `Do` is one atomic load. A panic inside the function still counts as done.
+> - `sync.WaitGroup` packs its counter and its number of waiters into one 64-bit word, and parks waiters on a semaphore. Writes made before `Done` are visible after `Wait`.
+> - All atomic operations happen in one order every goroutine agrees on, so an atomic flag can safely publish data written before it. Separate atomics do not change together.
+> - So call `Add` before starting the goroutine (or use Go 1.25's `WaitGroup.Go`), and never copy a `Once`, `WaitGroup` or atomic value after first use.
+
 Three of the most used synchronization tools in Go are tiny. `sync.Once` is an
 atomic flag and a mutex. `sync.WaitGroup` is one 64-bit word and a semaphore.
 `sync/atomic` is the hardware instruction set exposed as typed values. This

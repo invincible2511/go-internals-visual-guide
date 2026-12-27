@@ -5,6 +5,14 @@ description: GC shape stenciling in the Go compiler - one compiled body per GC s
 
 # How Go generics are implemented: one body per shape, plus a dictionary
 
+> [!TIP]
+> **In one minute**
+>
+> - Go compiles a generic function once per GC shape, not per type: types with the same underlying type share one body, and all pointer types share one.
+> - A hidden dictionary argument, one per list of type arguments, supplies what the shared body cannot know, such as the real type and its methods.
+> - For numbers and other non-pointer types, the generic code compiles to plain instructions, like hand-written code. Method calls on pointer type arguments go through the dictionary and cannot be inlined, so they can be slower.
+> - So `int` and `MyInt` share code but `int` and `int64` do not. If a generic hot loop worries you, benchmark it before changing your design.
+
 A generic function such as `func Max[T cmp.Ordered](a, b T) T` has to run for
 `int`, `string`, `float64` and any type the caller invents. The compiler could
 compile one copy per type, like C++ templates, or compile one copy and pass

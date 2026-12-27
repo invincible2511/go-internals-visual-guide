@@ -5,6 +5,14 @@ description: How Go channels work inside the runtime - hchan, buffered vs unbuff
 
 # How Go channels work: hchan, buffering, close and select
 
+> [!TIP]
+> **In one minute**
+>
+> - A channel is a pointer to a small runtime structure: a queue, a lock, and two waiting lists for senders and receivers. It is not lock-free.
+> - An unbuffered channel only completes a send when a receiver takes the value, so it syncs two goroutines. A buffered one lets senders run ahead until it fills.
+> - Sending on a closed channel panics, and so does closing it twice. Receivers get the leftover values, then zero values. So only the sending side should close.
+> - In `select`, ready cases are picked at random, so the first has no priority. A nil channel is never ready, which switches its case off.
+
 A channel is a pointer to a runtime structure called `hchan`. Knowing what is
 inside it explains which operations block, which panic, and why `select`
 behaves the way it does.

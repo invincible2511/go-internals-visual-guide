@@ -5,6 +5,14 @@ description: The Go memory model explained - happens-before, synchronization wit
 
 # The Go memory model explained: happens-before, atomics and data races
 
+> [!TIP]
+> **In one minute**
+>
+> - The memory model says when a write in one goroutine is guaranteed to be seen by another: only when synchronization puts them in order (happens-before).
+> - Channels, mutexes, `sync.Once`, `WaitGroup` and atomics create that order. Plain variables and `time.Sleep` do not, even when the program seems to work.
+> - A data race is two goroutines using the same memory without that order, at least one writing. Races on strings, slices or interfaces can crash a program.
+> - So run your tests with `-race`, knowing it only finds races in code that actually ran. One atomic protects one variable; use a mutex for several.
+
 The [Go memory model](https://go.dev/ref/mem) answers one question: when one
 goroutine writes a variable, under what conditions is another goroutine
 guaranteed to see that write? The answer is **happens-before**, and the way to

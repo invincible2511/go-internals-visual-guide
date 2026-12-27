@@ -5,6 +5,14 @@ description: How defer, panic and recover work - open-coded and record-based def
 
 # How defer, panic and recover work: open-coded defers and panic unwinding
 
+> [!TIP]
+> **In one minute**
+>
+> - `defer` runs a call when the function returns, last in, first out. Its arguments are evaluated right away, at the `defer` line.
+> - Since Go 1.14 most defers cost about as much as a direct call. A `defer` inside a loop is the expensive case: several times slower, with an allocation.
+> - A panic runs the goroutine's deferred calls one by one. `recover` stops it only when called directly by a deferred function on that same goroutine.
+> - So give each goroutine that may panic its own deferred `recover`, and remember that fatal errors and `os.Exit` (also `log.Fatal`) skip deferred calls.
+
 `defer` schedules a call for when the surrounding function returns. `panic`
 stops normal execution of a goroutine and runs its deferred calls on the way
 up. `recover`, called from one of those deferred calls, stops the panic. The

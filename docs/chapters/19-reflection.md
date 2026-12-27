@@ -5,6 +5,14 @@ description: How reflect.Type maps to the runtime type descriptor, what a reflec
 
 # How reflection works
 
+> [!TIP]
+> **In one minute**
+>
+> - Reflection reads the type descriptors the compiler already emits for every type. A `reflect.Value` is just a type, a pointer to the data, and a few flags.
+> - Reflection can only set a value that is addressable and not reached through an unexported field. `reflect.ValueOf(x)` holds a copy, so setting it panics.
+> - Reflection is slower: values may be boxed, `Call` allocates, checks happen at run time, and the compiler cannot inline through it.
+> - So pass a pointer and call `Elem` when you need to set values, and do the slow work once per type and cache it, as `encoding/json` does.
+
 Reflection lets a program inspect and change values whose types it does not
 know at compile time. It is built on data the compiler already emits for every
 type, plus a small value wrapper. This chapter covers what `reflect.Type` and

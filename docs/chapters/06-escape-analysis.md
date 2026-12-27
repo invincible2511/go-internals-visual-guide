@@ -5,6 +5,14 @@ description: Go escape analysis explained - how the compiler decides stack vs he
 
 # Go escape analysis explained: stack vs heap allocation
 
+> [!TIP]
+> **In one minute**
+>
+> - The compiler decides where each value lives: on the goroutine's stack (almost free) or on the heap (an allocation, plus later work for the garbage collector).
+> - A value escapes when a pointer to it may outlive the function: its address is returned, stored in a global, or captured by a lasting closure.
+> - `go build -gcflags=-m` shows each decision, and `-benchmem` or `testing.AllocsPerRun` measures the result. The decisions change between Go versions.
+> - So returning a small struct by value often avoids an allocation, but only hot paths deserve this care: find them with a profiler first.
+
 Go has no `new`-means-heap rule. The compiler decides where each value lives.
 If it can prove a value is not used after the function returns, the value can
 live on the goroutine's stack, which costs almost nothing and needs no garbage

@@ -19,6 +19,8 @@ shows it in a diagram, and proves it with code you can run and change.
 
 ## Chapters
 
+New here? Start with [How to read this guide](docs/how-to-read.md).
+
 | # | Chapter | What it covers |
 |---|---|---|
 | 1 | [How the Go scheduler works](docs/chapters/01-scheduler.md) | G, M and P, run queues, work stealing, syscalls, preemption, GOMAXPROCS in Go 1.25 |

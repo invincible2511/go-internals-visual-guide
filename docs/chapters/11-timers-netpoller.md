@@ -5,6 +5,14 @@ description: How Go parks goroutines on time.Sleep, timers and network I/O witho
 
 # How timers and the network poller work: waiting without a thread
 
+> [!TIP]
+> **In one minute**
+>
+> - A goroutine in `time.Sleep`, on a timer, or reading a socket holds no OS thread. It is parked with a note of what will wake it.
+> - Timers live in per-processor heaps (the earliest always on top) that the scheduler checks while looking for work. Since Go 1.23, a channel timer is in a heap only while a goroutine waits on it.
+> - Sockets are registered with the OS (epoll, kqueue, IOCP). When data arrives, the network poller wakes only the goroutine waiting on that socket.
+> - So thousands of idle connections cost a few threads, not thousands. Regular file reads and cgo calls are different: each still holds a thread while it waits.
+
 A Go server can have thousands of goroutines in `time.Sleep`, in a `select`
 with a timeout, or in `conn.Read` waiting for a client. None of them holds an
 OS thread while it waits. The scheduler parks each one and keeps a note of

@@ -5,6 +5,14 @@ description: Inside sync.Mutex in Go, the state word, the compare and swap fast 
 
 # How sync.Mutex works: one word, one semaphore, two modes
 
+> [!TIP]
+> **In one minute**
+>
+> - Locking a free `sync.Mutex` costs one atomic instruction. Its state (locked, waiters, mode) is packed into one word, so a single compare and swap can change it.
+> - When the lock is taken, a goroutine may spin briefly, then parks on a semaphore. A parked goroutine frees its thread for other work.
+> - Normally a newcomer can beat a woken waiter: fast, but unfair. Once a waiter has waited over 1 ms, the lock goes to the front of the queue.
+> - So a blocked `Lock` does not block a thread. Never take a second `RWMutex` read lock in one goroutine: a waiting writer can turn it into a deadlock.
+
 `sync.Mutex` is 8 bytes and its zero value is ready to use. Locking it when
 nobody else wants it costs one atomic instruction. Locking it under heavy
 contention involves spinning, parking goroutines on a semaphore, and a switch

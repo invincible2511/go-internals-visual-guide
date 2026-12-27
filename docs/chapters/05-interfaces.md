@@ -5,6 +5,14 @@ description: Go interfaces explained - iface and eface layout, itab method table
 
 # Go interfaces explained: itab, dynamic types and the nil interface trap
 
+> [!TIP]
+> **In one minute**
+>
+> - An interface value is two words: one that describes the stored type, and one that points to the data. Most interface surprises follow from this.
+> - An interface is nil only when both words are nil. A nil pointer stored in an `error` still has a type, so `err != nil` is true.
+> - A method call through an interface goes through a method table (the itab). It is cheap, but it can block inlining, and storing a value can allocate.
+> - So return a literal `nil` when there is no error, and declare error variables as `error`, not as a concrete pointer type.
+
 An interface value is two words: something that describes the dynamic type,
 and a pointer to the data. Most interface surprises, including the famous
 "non-nil nil error", follow directly from that.

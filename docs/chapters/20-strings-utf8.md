@@ -5,6 +5,14 @@ description: The string header, immutability and substring sharing, indexing byt
 
 # How strings and UTF-8 work
 
+> [!TIP]
+> **In one minute**
+>
+> - A Go string is two words: a pointer to read-only bytes and a length. Copying or slicing a string never copies the bytes.
+> - `len(s)` and `s[i]` work in bytes. `for range` decodes UTF-8 into runes (code points), and invalid bytes come out as U+FFFD instead of failing.
+> - `s += x` in a loop copies the growing result every time. A `strings.Builder` appends instead, and `String()` hands back its bytes without copying.
+> - So use `strings.Clone` to keep a small piece of a huge string without the rest, and never copy a `strings.Builder` after writing to it.
+
 A Go string is a read-only sequence of bytes. It is conventionally UTF-8 text,
 but the language does not enforce that. This chapter covers the string header,
 why substrings are cheap, the difference between bytes and runes, what happens

@@ -5,6 +5,14 @@ description: How the Go scheduler works - goroutines (G), threads (M), processor
 
 # How the Go scheduler works: G, M, P and work stealing
 
+> [!TIP]
+> **In one minute**
+>
+> - Go runs many goroutines (lightweight tasks managed by Go, not the OS) on a few operating system threads. The runtime scheduler decides which one runs where.
+> - A thread needs a P (a permit to run Go code), and there are `GOMAXPROCS` of them. Idle Ps steal queued goroutines from busy ones.
+> - A goroutine waiting on a channel, mutex or network frees its thread for other goroutines. A long blocking system call has its P handed to another thread.
+> - So a tight loop no longer freezes your program (since Go 1.14), and `GOMAXPROCS` limits how many goroutines run Go code at the same moment.
+
 Go runs many goroutines on a small number of operating system threads. The
 runtime scheduler decides which goroutine runs on which thread, and when. You
 never call it directly, but it explains why goroutines are cheap, why

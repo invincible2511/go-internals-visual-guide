@@ -5,6 +5,14 @@ description: Go slices explained - the slice header, how append grows capacity, 
 
 # Go slices explained: header, append growth and aliasing
 
+> [!TIP]
+> **In one minute**
+>
+> - A slice is a small header of three parts: a pointer to an array, a length and a capacity. Passing a slice copies the header, not the elements.
+> - Two slices can share one array. If there is spare capacity, `append` writes into that shared array, and the other slice sees the change.
+> - When the array is full, `append` copies into a bigger one. Exact sizes vary, so if you know the final size, preallocate with `make([]T, 0, n)`.
+> - So cap a sub-slice you hand out with a full slice expression like `base[:2:2]`, and have functions that append return the new slice.
+
 A slice is a small value that describes part of an array. Most slice bugs
 come from forgetting that two slices can describe the same array.
 

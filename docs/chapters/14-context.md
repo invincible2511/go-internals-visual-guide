@@ -5,6 +5,14 @@ description: Inside Go's context package, the context tree, cancelCtx and its ch
 
 # How context cancellation works: a tree of cancelers
 
+> [!TIP]
+> **In one minute**
+>
+> - Contexts form a tree. Each cancelable context keeps a map of its cancelable children, so cancelling one reaches everything below it, but never its parent.
+> - Linking a child to a standard parent costs a map insert, with no goroutine. The `Done` channel is only created when someone asks for it.
+> - A timeout is a timer with a callback, not a sleeping goroutine. `Cause` tells you why a context was cancelled; `Err` only says which kind.
+> - So always call the cancel function, even when a timeout will fire anyway: it stops the timer and detaches the child from its parent right away.
+
 A `context.Context` looks like an interface with four methods, but cancelling
 one context can cancel thousands of others, close channels, stop timers and
 start callbacks. This chapter explains the data structure behind that: a tree

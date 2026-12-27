@@ -5,6 +5,14 @@ description: How goroutine stacks work - small starting stacks, growth by copyin
 
 # How goroutine stacks work: growth by copying and shrinking
 
+> [!TIP]
+> **In one minute**
+>
+> - Each goroutine starts with a small stack of a few kilobytes (2 KiB on Linux and macOS), so a program can run hundreds of thousands of them.
+> - When a stack runs out, the runtime copies it to a block twice the size and fixes every pointer into it. Doubling keeps the total copying small.
+> - The garbage collector halves a stack that uses less than a quarter of its space, at most once per cycle, so idle goroutines give memory back.
+> - So never keep a stack address in a `uintptr`: it is not updated when the stack moves. And a stack overflow is fatal; `recover` cannot catch it.
+
 Every goroutine has its own stack. An operating system thread usually gets a
 fixed-size stack, reserved when the thread is created. A goroutine starts with
 a few kilobytes and the runtime moves it to a bigger block when it runs out,

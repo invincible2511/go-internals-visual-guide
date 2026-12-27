@@ -5,6 +5,14 @@ description: How Go maps work since Go 1.24 - Swiss table groups, control words,
 
 # How Go maps work: Swiss tables since Go 1.24
 
+> [!TIP]
+> **In one minute**
+>
+> - Since Go 1.24, maps use Swiss tables: slots in groups of 8, plus one control byte per slot that holds 7 bits of the key's hash.
+> - A lookup checks 8 control bytes in one step and compares full keys only for matches. Tables split at 1024 slots, so no insert does huge work.
+> - Iteration order is random on purpose. When order matters, sort the keys, for example with `slices.Sorted(maps.Keys(m))`.
+> - So guard a map that several goroutines write with a mutex: concurrent writes can stop the program with a fatal error that `recover` cannot catch.
+
 Go 1.24 replaced the map implementation. The old design used buckets of 8
 entries chained with overflow buckets. The current one, in
 [`internal/runtime/maps`](https://github.com/golang/go/tree/go1.25.0/src/internal/runtime/maps),
