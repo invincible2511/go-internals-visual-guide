@@ -74,12 +74,15 @@ GC cycle counts and goroutine stack sizes depend on the machine and OS.
 
 ## Building the site locally
 
+The site is built with [Astro Starlight](https://starlight.astro.build/) from
+the same Markdown files in `docs/`. It needs Node.js 22.23 or later.
+
 ```sh
-python -m venv .venv
-. .venv/bin/activate              # Windows: .venv\Scripts\activate
-pip install -r requirements-docs.txt
-mkdocs serve                      # http://127.0.0.1:8000
-mkdocs build --strict             # what CI runs
+cd website
+npm ci
+npx playwright install chromium   # draws the diagrams at build time
+npm run dev                       # http://localhost:4321/go-internals-visual-guide/
+npm run build                     # what CI runs; also checks every link
 ```
 
 ## Repository layout
@@ -88,7 +91,7 @@ mkdocs build --strict             # what CI runs
 docs/index.md              site home page
 docs/chapters/NN-*.md      the chapters (single source for GitHub and the site)
 examples/NN-*/             one runnable program per chapter, with tests
-mkdocs.yml                 site configuration
+website/                   the Astro site that publishes docs/
 .github/workflows/         CI (vet, test, race) and site deployment
 ```
 

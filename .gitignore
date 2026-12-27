@@ -5,12 +5,6 @@
 *.prof
 /bin/
 
-# MkDocs build output
-/site/
-
-# Python virtual environments for building the docs
-.venv/
-venv/
 
 # Editors and OS
 .idea/

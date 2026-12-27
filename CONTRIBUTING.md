@@ -38,8 +38,13 @@ GitHub and the website. Each one has:
 - "Common misconceptions", "Check yourself" (answers in `<details markdown="1">`)
   and "References"
 
-Link to examples with absolute GitHub URLs; MkDocs cannot resolve links that
-leave the `docs/` directory.
+Link to other chapters with relative `.md` links, so they work on GitHub; the
+site turns them into page links. Link to examples with absolute GitHub URLs,
+because the site only publishes `docs/`.
+
+A new chapter needs no site configuration: the sidebar, numbering, social
+image and structured data come from the file name and front matter. Add it to
+the list in `docs/index.md` and the table in `README.md`.
 
 ## Example format
 
@@ -56,7 +61,7 @@ gofmt -l .                 # should print nothing
 go vet ./...
 go test ./...
 go test -race ./...        # needs cgo on some platforms
-mkdocs build --strict      # see README for setup
+(cd website && npm run build)  # see README for setup
 ```
 
 By contributing you agree that text is licensed under CC BY 4.0 and code under
