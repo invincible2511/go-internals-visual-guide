@@ -108,6 +108,7 @@ a source (spec section, runtime source line, or a reproducible program). See
 
 - Text (chapters, README): [CC BY 4.0](LICENSE-TEXT)
 - Code (examples, configuration): [MIT](LICENSE-CODE)
+- Go gopher on the website: designed by [Renee French](https://go.dev/blog/gopher), vector by [Takuya Ueda](https://github.com/golang-samples/gopher-vector), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
 
 Short excerpts of Go runtime source are quoted under their original BSD
 license with links to the source.

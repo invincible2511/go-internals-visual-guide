@@ -14,4 +14,10 @@ export default {
 		light: { low: '#d6f3f9', mid: '#00718a', high: '#004656' },
 	},
 	sidebarExtra: [{ label: 'Start here', items: ['how-to-read'] }],
+	// Shown in the home page hero and on social images. File: public/mascot.svg.
+	mascot: {
+		alt: 'Go gopher',
+		credit:
+			'The Go gopher was designed by <a href="https://go.dev/blog/gopher">Renee French</a>. Vector by <a href="https://github.com/golang-samples/gopher-vector">Takuya Ueda</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.',
+	},
 };
