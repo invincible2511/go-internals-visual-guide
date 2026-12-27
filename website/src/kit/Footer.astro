@@ -20,6 +20,7 @@ const others = guides.filter((g) => g.repo !== guide.repo);
 	<span>More visual guides:</span>
 	{others.map((g) => <a href={`${origin}/${g.repo}/`}>{g.name}</a>)}
 </nav>
+{guide.notice && <p class="license">{guide.notice}</p>}
 <p class="license">Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code MIT. By <a href={`https://github.com/invincible2511`}>Ajinkya Ashokrao Pawar</a>.</p>
 
 <script>

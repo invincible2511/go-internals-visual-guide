@@ -4,6 +4,7 @@ export default {
 	title: 'Go Internals Visual Guide',
 	description:
 		'How the Go runtime works, explained with diagrams and runnable Go 1.25 examples: scheduler, channels, slices, maps, interfaces, escape analysis, GC, memory model and more.',
+	heroTitle: 'Go internals explained visually',
 	tagline: 'How the Go runtime really works, one mechanism per chapter, with diagrams and runnable examples.',
 	topic: 'Go (programming language)',
 	topicUrl: 'https://go.dev/',

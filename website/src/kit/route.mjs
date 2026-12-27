@@ -28,7 +28,7 @@ export const onRequest = defineRouteMiddleware((context) => {
 		route.hasSidebar = false;
 		route.toc = undefined;
 		entry.data.hero = {
-			title: entry.data.title,
+			title: guide.heroTitle,
 			tagline: guide.tagline,
 			actions: [
 				{ text: 'Start with chapter 1', link: firstChapter(route.sidebar), icon: 'right-arrow', variant: 'primary' },
@@ -91,7 +91,8 @@ function numberChapters(sidebar) {
 		const n = /\/chapters\/(\d+)-/.exec(e.href ?? '')?.[1];
 		if (!n || e.attrs['data-title']) continue;
 		e.attrs['data-title'] = e.label;
-		e.label = `${Number(n)}. ${e.label}`;
+		// The sidebar shows the short title, the part before any colon.
+		e.label = `${Number(n)}. ${e.label.split(': ')[0]}`;
 	}
 }
 
