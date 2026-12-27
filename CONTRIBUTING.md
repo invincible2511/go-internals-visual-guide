@@ -33,6 +33,8 @@ Chapters live in `docs/chapters/NN-slug.md` and are the single source for both
 GitHub and the website. Each one has:
 
 - front matter with a `title` and a `description` (under 160 characters)
+- right after the H1, an "In one minute" box (`> [!TIP]`, then `> **In one minute**`)
+  with 3 or 4 plain-language bullets: the core idea and why it matters
 - a short explanation and at least one Mermaid diagram
 - a link to its example in `examples/NN-slug/`
 - "Common misconceptions", "Check yourself" (answers in `<details markdown="1">`)
